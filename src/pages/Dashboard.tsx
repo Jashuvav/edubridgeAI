@@ -221,14 +221,14 @@ const Dashboard = () => {
                       </Badge>
                     </div>
                     <p className="text-xs text-muted-foreground mb-2">{rec.provider} • {rec.duration}</p>
-                    <Button size="sm" variant="outline" className="text-xs h-7">
+                    <Button size="sm" variant="outline" className="text-xs h-7" onClick={() => window.open('https://www.freecodecamp.org/learn', '_blank')}>
                       Start Learning
                     </Button>
                   </div>
                 ))}
               </div>
               
-              <Button variant="outline" className="w-full mt-4">
+              <Button variant="outline" className="w-full mt-4" onClick={() => window.location.href = '/learning'}>
                 View All Recommendations
               </Button>
             </CardContent>

@@ -167,7 +167,7 @@ const Learning = () => {
                     ))}
                   </div>
                   
-                  <Button size="sm" className="w-full">
+                  <Button size="sm" className="w-full" onClick={() => window.location.href = '/challenges'}>
                     Start Learning Path
                   </Button>
                 </div>
@@ -240,11 +240,31 @@ const Learning = () => {
                     </div>
                     
                     <div className="flex gap-2">
-                      <Button size="sm" className="flex-1">
+                      <Button size="sm" className="flex-1" onClick={() => {
+                        const courseUrls: { [key: string]: string } = {
+                          'Meta Front-End Developer Professional Certificate': 'https://www.coursera.org/professional-certificates/meta-front-end-developer',
+                          'Google IT Support Professional Certificate': 'https://www.coursera.org/professional-certificates/google-it-support',
+                          'Machine Learning by Andrew Ng': 'https://www.coursera.org/learn/machine-learning',
+                          'Complete Web Development Course': 'https://www.youtube.com/watch?v=pQN-pnXPaVg',
+                          'Python for Everybody': 'https://www.youtube.com/watch?v=_uQrJ0TkZlc',
+                          'React JS Crash Course': 'https://www.youtube.com/watch?v=w7ejDZ8SWv8'
+                        };
+                        window.open(courseUrls[course.title] || 'https://www.freecodecamp.org', '_blank');
+                      }}>
                         <Play className="h-3 w-3 mr-1" />
                         Start Course
                       </Button>
-                      <Button size="sm" variant="outline">
+                      <Button size="sm" variant="outline" onClick={() => {
+                        const courseUrls: { [key: string]: string } = {
+                          'Meta Front-End Developer Professional Certificate': 'https://www.coursera.org/professional-certificates/meta-front-end-developer',
+                          'Google IT Support Professional Certificate': 'https://www.coursera.org/professional-certificates/google-it-support',
+                          'Machine Learning by Andrew Ng': 'https://www.coursera.org/learn/machine-learning',
+                          'Complete Web Development Course': 'https://www.youtube.com/watch?v=pQN-pnXPaVg',
+                          'Python for Everybody': 'https://www.youtube.com/watch?v=_uQrJ0TkZlc',
+                          'React JS Crash Course': 'https://www.youtube.com/watch?v=w7ejDZ8SWv8'
+                        };
+                        window.open(courseUrls[course.title] || 'https://www.freecodecamp.org', '_blank');
+                      }}>
                         <ExternalLink className="h-3 w-3" />
                       </Button>
                     </div>
@@ -273,7 +293,7 @@ const Learning = () => {
                 <p className="text-sm text-muted-foreground mb-4">
                   Choose a course or learning path to begin tracking your progress
                 </p>
-                <Button className="bg-gradient-primary hover:opacity-90 transition-opacity">
+                <Button className="bg-gradient-primary hover:opacity-90 transition-opacity" onClick={() => window.open('https://www.freecodecamp.org/learn', '_blank')}>
                   Browse All Courses
                 </Button>
               </div>
