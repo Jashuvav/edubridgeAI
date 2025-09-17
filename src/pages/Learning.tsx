@@ -12,8 +12,51 @@ import {
   Award,
   TrendingUp,
   Users,
-  CheckCircle
+  CheckCircle,
+  Globe,
+  Code,
+  Monitor,
+  Laptop,
+  Database,
+  Brain
 } from "lucide-react";
+
+// Helper function to handle external links safely
+const handleExternalLink = (url: string, name?: string) => {
+  console.log(`Opening link: ${name || 'Unknown'} - ${url}`);
+  try {
+    // Check if URL is valid
+    if (!url || typeof url !== 'string') {
+      console.error('Invalid URL provided:', url);
+      return;
+    }
+    
+    // Ensure URL has protocol
+    const finalUrl = url.startsWith('http') ? url : `https://${url}`;
+    
+    const newWindow = window.open(finalUrl, '_blank', 'noopener,noreferrer');
+    
+    if (!newWindow) {
+      console.warn('Popup blocked, trying alternative method');
+      // Fallback: create a temporary link and click it
+      const tempLink = document.createElement('a');
+      tempLink.href = finalUrl;
+      tempLink.target = '_blank';
+      tempLink.rel = 'noopener noreferrer';
+      document.body.appendChild(tempLink);
+      tempLink.click();
+      document.body.removeChild(tempLink);
+    }
+  } catch (error) {
+    console.error('Error opening external link:', error);
+    // Last resort: try direct navigation
+    try {
+      window.location.href = url.startsWith('http') ? url : `https://${url}`;
+    } catch (navError) {
+      console.error('Navigation also failed:', navError);
+    }
+  }
+};
 
 const coursePlatforms = [
   {
@@ -110,6 +153,126 @@ const learningPaths = [
     relevance: "Medium"
   }
 ];
+
+// Comprehensive Learning Resources
+const learningResources = {
+  "Free Platforms": [
+    {
+      name: "freeCodeCamp",
+      description: "Comprehensive coding curriculum with certificates",
+      url: "https://www.freecodecamp.org/learn",
+      icon: <Code className="h-5 w-5" />,
+      topics: ["Web Development", "Data Analysis", "Machine Learning", "Responsive Design"],
+      rating: 4.8,
+      students: "400M+"
+    },
+    {
+      name: "Codecademy",
+      description: "Interactive coding lessons with hands-on practice",
+      url: "https://www.codecademy.com/catalog",
+      icon: <Monitor className="h-5 w-5" />,
+      topics: ["Python", "JavaScript", "SQL", "Data Science"],
+      rating: 4.6,
+      students: "50M+"
+    },
+    {
+      name: "Khan Academy",
+      description: "Computer programming fundamentals and algorithms",
+      url: "https://www.khanacademy.org/computing/computer-programming",
+      icon: <Brain className="h-5 w-5" />,
+      topics: ["Intro to Programming", "Algorithms", "Computer Science"],
+      rating: 4.7,
+      students: "120M+"
+    }
+  ],
+  "Video Learning": [
+    {
+      name: "Traversy Media",
+      description: "Modern web development tutorials and crash courses",
+      url: "https://www.youtube.com/@TraversyMedia",
+      icon: <Youtube className="h-5 w-5" />,
+      topics: ["React", "Node.js", "Vue.js", "Full Stack"],
+      rating: 4.9,
+      students: "2M+"
+    },
+    {
+      name: "Programming with Mosh",
+      description: "Clear, practical programming tutorials",
+      url: "https://www.youtube.com/@programmingwithmosh",
+      icon: <Youtube className="h-5 w-5" />,
+      topics: ["Python", "JavaScript", "C#", "React"],
+      rating: 4.8,
+      students: "3M+"
+    },
+    {
+      name: "The Net Ninja",
+      description: "Web development tutorials and modern frameworks",
+      url: "https://www.youtube.com/@NetNinja",
+      icon: <Youtube className="h-5 w-5" />,
+      topics: ["JavaScript", "React", "Vue", "Firebase"],
+      rating: 4.7,
+      students: "1.5M+"
+    }
+  ],
+  "Premium Platforms": [
+    {
+      name: "Coursera",
+      description: "University-level courses and professional certificates",
+      url: "https://www.coursera.org/browse/computer-science",
+      icon: <Award className="h-5 w-5" />,
+      topics: ["CS Fundamentals", "Machine Learning", "Software Engineering"],
+      rating: 4.6,
+      students: "100M+"
+    },
+    {
+      name: "Udemy",
+      description: "Practical, project-based coding courses",
+      url: "https://www.udemy.com/courses/development/",
+      icon: <Laptop className="h-5 w-5" />,
+      topics: ["Web Development", "Mobile Apps", "Game Development"],
+      rating: 4.5,
+      students: "57M+"
+    },
+    {
+      name: "Pluralsight",
+      description: "Professional technology skills development",
+      url: "https://www.pluralsight.com/browse/software-development",
+      icon: <Database className="h-5 w-5" />,
+      topics: ["Cloud Computing", "DevOps", "Cybersecurity"],
+      rating: 4.4,
+      students: "20M+"
+    }
+  ],
+  "Practice Platforms": [
+    {
+      name: "LeetCode",
+      description: "Algorithm and data structure practice for interviews",
+      url: "https://leetcode.com/problemset/",
+      icon: <Code className="h-5 w-5" />,
+      topics: ["Algorithms", "Data Structures", "System Design"],
+      rating: 4.6,
+      students: "15M+"
+    },
+    {
+      name: "HackerRank",
+      description: "Coding challenges and skill assessment",
+      url: "https://www.hackerrank.com/domains/tutorials",
+      icon: <Monitor className="h-5 w-5" />,
+      topics: ["Problem Solving", "SQL", "AI", "Interview Prep"],
+      rating: 4.5,
+      students: "21M+"
+    },
+    {
+      name: "Codewars",
+      description: "Coding kata and martial arts programming",
+      url: "https://www.codewars.com/",
+      icon: <Brain className="h-5 w-5" />,
+      topics: ["JavaScript", "Python", "Java", "Problem Solving"],
+      rating: 4.4,
+      students: "3M+"
+    }
+  ]
+};
 
 const Learning = () => {
   return (
@@ -249,7 +412,7 @@ const Learning = () => {
                           'Python for Everybody': 'https://www.youtube.com/watch?v=_uQrJ0TkZlc',
                           'React JS Crash Course': 'https://www.youtube.com/watch?v=w7ejDZ8SWv8'
                         };
-                        window.open(courseUrls[course.title] || 'https://www.freecodecamp.org', '_blank');
+                        handleExternalLink(courseUrls[course.title] || 'https://www.freecodecamp.org', course.title);
                       }}>
                         <Play className="h-3 w-3 mr-1" />
                         Start Course
@@ -263,7 +426,7 @@ const Learning = () => {
                           'Python for Everybody': 'https://www.youtube.com/watch?v=_uQrJ0TkZlc',
                           'React JS Crash Course': 'https://www.youtube.com/watch?v=w7ejDZ8SWv8'
                         };
-                        window.open(courseUrls[course.title] || 'https://www.freecodecamp.org', '_blank');
+                        handleExternalLink(courseUrls[course.title] || 'https://www.freecodecamp.org', course.title);
                       }}>
                         <ExternalLink className="h-3 w-3" />
                       </Button>
@@ -275,6 +438,138 @@ const Learning = () => {
           </Card>
         ))}
 
+        {/* Comprehensive Learning Resources */}
+        <div className="mb-8">
+          <h2 className="text-2xl font-bold mb-6 flex items-center gap-2">
+            <Globe className="h-6 w-6 text-accent" />
+            Comprehensive Learning Resources
+          </h2>
+          <p className="text-muted-foreground mb-6">
+            Curated collection of the best learning platforms, tutorials, and practice resources for efficient learning
+          </p>
+          
+          {Object.entries(learningResources).map(([category, resources]) => (
+            <Card key={category} className="mb-6 shadow-card">
+              <CardHeader>
+                <CardTitle className="text-lg">{category}</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {resources.map((resource, index) => (
+                    <div key={index} className="p-4 border rounded-lg hover:shadow-md transition-all duration-200 hover:border-accent/30">
+                      <div className="flex items-start gap-3 mb-3">
+                        <div className="p-2 bg-accent/10 rounded-lg text-accent">
+                          {resource.icon}
+                        </div>
+                        <div className="flex-1">
+                          <h4 className="font-semibold text-sm mb-1">{resource.name}</h4>
+                          <p className="text-xs text-muted-foreground mb-2">{resource.description}</p>
+                        </div>
+                      </div>
+                      
+                      <div className="mb-3">
+                        <div className="flex flex-wrap gap-1 mb-2">
+                          {resource.topics.slice(0, 3).map((topic, idx) => (
+                            <Badge key={idx} variant="secondary" className="text-xs px-2 py-0.5">
+                              {topic}
+                            </Badge>
+                          ))}
+                          {resource.topics.length > 3 && (
+                            <Badge variant="outline" className="text-xs px-2 py-0.5">
+                              +{resource.topics.length - 3}
+                            </Badge>
+                          )}
+                        </div>
+                        
+                        <div className="flex items-center gap-2 text-xs text-muted-foreground mb-3">
+                          <div className="flex items-center gap-1">
+                            <Star className="h-3 w-3 fill-yellow-400 text-yellow-400" />
+                            <span>{resource.rating}</span>
+                          </div>
+                          <div className="flex items-center gap-1">
+                            <Users className="h-3 w-3" />
+                            <span>{resource.students}</span>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <Button 
+                        size="sm" 
+                        className="w-full bg-gradient-primary hover:opacity-90 transition-opacity"
+                        onClick={() => handleExternalLink(resource.url, resource.name)}
+                      >
+                        <ExternalLink className="h-3 w-3 mr-2" />
+                        Visit Platform
+                      </Button>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+
+        {/* Quick Access Learning Links */}
+        <Card className="mb-8 shadow-card">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <BookOpen className="h-5 w-5 text-primary" />
+              Quick Start Learning Links
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+              <Button 
+                variant="outline" 
+                className="h-auto p-4 flex flex-col items-center gap-2 hover:bg-accent/5"
+                onClick={() => handleExternalLink('https://www.freecodecamp.org/learn/responsive-web-design/', 'HTML & CSS Course')}
+              >
+                <Code className="h-6 w-6 text-accent" />
+                <div className="text-center">
+                  <div className="font-semibold text-sm">HTML & CSS</div>
+                  <div className="text-xs text-muted-foreground">Start with basics</div>
+                </div>
+              </Button>
+              
+              <Button 
+                variant="outline" 
+                className="h-auto p-4 flex flex-col items-center gap-2 hover:bg-accent/5"
+                onClick={() => handleExternalLink('https://www.freecodecamp.org/learn/javascript-algorithms-and-data-structures/', 'JavaScript Course')}
+              >
+                <Monitor className="h-6 w-6 text-accent" />
+                <div className="text-center">
+                  <div className="font-semibold text-sm">JavaScript</div>
+                  <div className="text-xs text-muted-foreground">Programming fundamentals</div>
+                </div>
+              </Button>
+              
+              <Button 
+                variant="outline" 
+                className="h-auto p-4 flex flex-col items-center gap-2 hover:bg-accent/5"
+                onClick={() => handleExternalLink('https://www.freecodecamp.org/learn/front-end-development-libraries/', 'React Course')}
+              >
+                <Laptop className="h-6 w-6 text-accent" />
+                <div className="text-center">
+                  <div className="font-semibold text-sm">React</div>
+                  <div className="text-xs text-muted-foreground">Modern frameworks</div>
+                </div>
+              </Button>
+              
+              <Button 
+                variant="outline" 
+                className="h-auto p-4 flex flex-col items-center gap-2 hover:bg-accent/5"
+                onClick={() => handleExternalLink('https://leetcode.com/explore/learn/', 'LeetCode Learn')}
+              >
+                <Brain className="h-6 w-6 text-accent" />
+                <div className="text-center">
+                  <div className="font-semibold text-sm">Practice</div>
+                  <div className="text-xs text-muted-foreground">Coding challenges</div>
+                </div>
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+
         {/* Progress Tracking */}
         <Card className="shadow-card">
           <CardHeader>
@@ -285,18 +580,52 @@ const Learning = () => {
           </CardHeader>
           <CardContent>
             <div className="text-center py-8">
-              <div className="mb-4">
+              <div className="mb-6">
                 <div className="w-16 h-16 bg-muted rounded-full flex items-center justify-center mx-auto mb-3">
                   <BookOpen className="h-8 w-8 text-muted-foreground" />
                 </div>
                 <h3 className="font-semibold mb-2">Start Your Learning Journey</h3>
-                <p className="text-sm text-muted-foreground mb-4">
+                <p className="text-sm text-muted-foreground mb-6">
                   Choose a course or learning path to begin tracking your progress
                 </p>
-                <Button className="bg-gradient-primary hover:opacity-90 transition-opacity" onClick={() => window.open('https://www.freecodecamp.org/learn', '_blank')}>
-                  Browse All Courses
-                </Button>
+                
+                <div className="grid md:grid-cols-3 gap-4 max-w-2xl mx-auto">
+                  <Button 
+                    variant="outline" 
+                    className="flex flex-col gap-2 h-auto p-4"
+                    onClick={() => handleExternalLink('https://www.freecodecamp.org/learn', 'FreeCodeCamp')}
+                  >
+                    <Code className="h-5 w-5" />
+                    <span className="text-sm">freeCodeCamp</span>
+                  </Button>
+                  
+                  <Button 
+                    variant="outline" 
+                    className="flex flex-col gap-2 h-auto p-4"
+                    onClick={() => handleExternalLink('https://www.codecademy.com/catalog', 'Codecademy')}
+                  >
+                    <Monitor className="h-5 w-5" />
+                    <span className="text-sm">Codecademy</span>
+                  </Button>
+                  
+                  <Button 
+                    variant="outline" 
+                    className="flex flex-col gap-2 h-auto p-4"
+                    onClick={() => handleExternalLink('https://leetcode.com/problemset/', 'LeetCode')}
+                  >
+                    <Brain className="h-5 w-5" />
+                    <span className="text-sm">LeetCode</span>
+                  </Button>
+                </div>
               </div>
+              
+              <Button 
+                className="bg-gradient-primary hover:opacity-90 transition-opacity" 
+                onClick={() => handleExternalLink('https://roadmap.sh/', 'Developer Roadmaps')}
+              >
+                <ExternalLink className="h-4 w-4 mr-2" />
+                View Developer Roadmaps
+              </Button>
             </div>
           </CardContent>
         </Card>

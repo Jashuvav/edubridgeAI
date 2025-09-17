@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Mentor API Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+        }
+        #chatBox {
+            height: 400px;
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin-bottom: 10px;
+            overflow-y: auto;
+        }
+        .userMessage {
+            background-color: #e1f5fe;
+            padding: 8px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            align-self: flex-end;
+        }
+        .aiMessage {
+            background-color: #f1f1f1;
+            padding: 8px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+        .input-row {
+            display: flex;
+        }
+        #userInput {
+            flex: 1;
+            padding: 8px;
+            margin-right: 10px;
+        }
+        button {
+            padding: 8px 16px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .status {
+            color: #666;
+            font-size: 0.8em;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>AI Mentor API Test</h1>
+    <div class="container">
+        <div id="chatBox"></div>
+        <div class="input-row">
+            <input type="text" id="userInput" placeholder="Type your message...">
+            <button id="sendBtn">Send</button>
+        </div>
+        <div class="status" id="statusInfo">
+            API URL: <span id="apiUrl">http://localhost:8000/chat</span>
+            <br>
+            API Status: <span id="apiStatus">Checking...</span>
+        </div>
+    </div>
+
+    <script>
+        const chatBox = document.getElementById('chatBox');
+        const userInput = document.getElementById('userInput');
+        const sendBtn = document.getElementById('sendBtn');
+        const apiStatus = document.getElementById('apiStatus');
+        const apiUrl = document.getElementById('apiUrl').textContent;
+
+        // Check API health
+        fetch('http://localhost:8000/health')
+            .then(response => {
+                if (response.ok) {
+                    return response.json();
+                }
+                throw new Error('API health check failed');
+            })
+            .then(data => {
+                apiStatus.textContent = `Connected (Model: ${data.model})`;
+                apiStatus.style.color = 'green';
+            })
+            .catch(error => {
+                apiStatus.textContent = 'Disconnected';
+                apiStatus.style.color = 'red';
+                console.error('API health check error:', error);
+            });
+
+        // Add welcome message
+        const welcomeMessage = document.createElement('div');
+        welcomeMessage.className = 'aiMessage';
+        welcomeMessage.textContent = "Hi! I'm your AI Mentor. How can I help you today?";
+        chatBox.appendChild(welcomeMessage);
+
+        // Send message function
+        async function sendMessage() {
+            const message = userInput.value.trim();
+            if (!message) return;
+
+            // Add user message to chat
+            const userMessageDiv = document.createElement('div');
+            userMessageDiv.className = 'userMessage';
+            userMessageDiv.textContent = message;
+            chatBox.appendChild(userMessageDiv);
+            
+            // Clear input
+            userInput.value = '';
+            
+            // Scroll to bottom
+            chatBox.scrollTop = chatBox.scrollHeight;
+            
+            try {
+                // Add AI typing indicator
+                const typingIndicator = document.createElement('div');
+                typingIndicator.className = 'aiMessage';
+                typingIndicator.id = 'typingIndicator';
+                typingIndicator.textContent = 'AI is typing...';
+                chatBox.appendChild(typingIndicator);
+                
+                // Send to API
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ message: message }),
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`API returned status: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                
+                // Remove typing indicator
+                const indicator = document.getElementById('typingIndicator');
+                if (indicator) {
+                    indicator.remove();
+                }
+                
+                // Add AI response
+                const aiMessageDiv = document.createElement('div');
+                aiMessageDiv.className = 'aiMessage';
+                aiMessageDiv.textContent = data.reply;
+                chatBox.appendChild(aiMessageDiv);
+                
+                // Scroll to bottom
+                chatBox.scrollTop = chatBox.scrollHeight;
+                
+            } catch (error) {
+                console.error('Error sending message:', error);
+                
+                // Remove typing indicator
+                const indicator = document.getElementById('typingIndicator');
+                if (indicator) {
+                    indicator.remove();
+                }
+                
+                // Show error message
+                const errorDiv = document.createElement('div');
+                errorDiv.className = 'aiMessage';
+                errorDiv.style.color = 'red';
+                errorDiv.textContent = `Error: ${error.message}`;
+                chatBox.appendChild(errorDiv);
+            }
+        }
+
+        // Event listeners
+        sendBtn.addEventListener('click', sendMessage);
+        userInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+    </script>
+</body>
+</html>

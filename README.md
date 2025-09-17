@@ -1,33 +1,92 @@
-# Welcome to your Lovable project
+# EduBridge AI Multi-Model Fusion System
 
-## Project info
+## Overview
 
-**URL**: https://lovable.dev/projects/809f21db-0e82-4641-bd87-c52ed8b2ab4a
+EduBridge AI is an educational platform that uses a multi-model fusion approach to provide intelligent responses to learning-related queries. The system combines the strengths of different AI models to provide comprehensive, conversational, and practical responses.
 
-## How can I edit this code?
+## Features
 
-There are several ways of editing your application.
+- **Multi-Model Fusion**: Combines responses from simulated Llama, BlenderBot, and DialoGPT models
+- **Specialized Responses**: Different models excel at different topics (programming, career advice, learning strategies)
+- **Real-time Processing**: Displays processing times and model contributions
+- **Session Management**: Maintains conversation history for context
+- **Suggestion System**: Provides contextual suggestions based on conversation
+- **Fallback Mode**: Works even when backend is unavailable
 
-**Use Lovable**
+## Project Structure
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/809f21db-0e82-4641-bd87-c52ed8b2ab4a) and start prompting.
+```
+logic-to-career/
+├── backend/                # Python backend with FastAPI
+│   ├── fusion_model.py     # Simulated multi-model implementation
+│   ├── main_fusion.py      # FastAPI endpoints and session management
+│   └── requirements.txt    # Python dependencies
+├── src/                    # React/TypeScript frontend
+│   ├── components/         # UI components
+│   └── pages/              # Application pages including AIMentor.tsx
+```
 
-Changes made via Lovable will be committed automatically to this repo.
+## Getting Started
 
-**Use your preferred IDE**
+### Prerequisites
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+- Node.js (v14+)
+- Python (v3.8+)
+- npm or yarn
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+### Installation & Running
 
-Follow these steps:
+#### Easy Start (Both Backend and Frontend)
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+**Windows:**
+- Run `start-app.bat` in the root directory
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+**PowerShell:**
+- Run `.\start-app.ps1` in the root directory
+
+#### Manual Start
+
+**Backend:**
+1. Navigate to the backend directory
+2. Run `start-backend.bat` (Windows) or `.\start-backend.ps1` (PowerShell)
+
+**Frontend:**
+1. Navigate to the root directory
+2. Run `start-frontend.bat` (Windows) or `.\start-frontend.ps1` (PowerShell)
+
+## How It Works
+
+1. When a user sends a message, it's sent to the backend API
+2. The backend processes the message through simulated models:
+   - Llama (for programming and detailed explanations)
+   - BlenderBot (for conversational and career guidance)
+   - DialoGPT (for concise, practical advice)
+3. The FusionBrain combines these responses based on topic relevance
+4. The frontend displays the response with model contribution metadata
+
+## Development
+
+### Backend (FastAPI)
+
+- `/chat` endpoint processes messages and returns AI responses
+- `fusion_model.py` contains the simulated models and fusion mechanism
+- Sessions are stored in memory for demo purposes
+
+### Frontend (React/TypeScript)
+
+- `AIMentor.tsx` contains the main UI and interaction logic
+- Uses Tailwind CSS for styling
+- Displays model contributions and processing times
+
+## License
+
+MIT License
+
+---
+
+## Project Origin
+
+**Lovable Project URL**: https://lovable.dev/projects/809f21db-0e82-4641-bd87-c52ed8b2ab4a
 
 # Step 3: Install the necessary dependencies.
 npm i

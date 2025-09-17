@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Brain background -->
+  <circle cx="30" cy="30" r="28" fill="#2A2A6A" />
+  
+  <!-- Brain circuits -->
+  <path d="M20 20C25 15 35 15 40 20C45 25 45 35 40 40C35 45 25 45 20 40C15 35 15 25 20 20Z" stroke="#6A8CFF" stroke-width="2" fill="none" />
+  <path d="M25 18C28 15 32 15 35 18" stroke="#6A8CFF" stroke-width="2" fill="none" />
+  <path d="M18 25C15 28 15 32 18 35" stroke="#6A8CFF" stroke-width="2" fill="none" />
+  <path d="M25 42C28 45 32 45 35 42" stroke="#6A8CFF" stroke-width="2" fill="none" />
+  <path d="M42 25C45 28 45 32 42 35" stroke="#6A8CFF" stroke-width="2" fill="none" />
+  
+  <!-- Neural pathways -->
+  <path d="M30 18C30 30 42 30 42 30" stroke="#6A8CFF" stroke-width="1.5" fill="none" />
+  <path d="M30 42C30 30 18 30 18 30" stroke="#6A8CFF" stroke-width="1.5" fill="none" />
+  <path d="M18 30C30 30 30 18 30 18" stroke="#6A8CFF" stroke-width="1.5" fill="none" />
+  <path d="M42 30C30 30 30 42 30 42" stroke="#6A8CFF" stroke-width="1.5" fill="none" />
+  
+  <!-- Digital nodes -->
+  <circle cx="30" cy="18" r="2" fill="#FFC857" />
+  <circle cx="18" cy="30" r="2" fill="#FFC857" />
+  <circle cx="30" cy="42" r="2" fill="#FFC857" />
+  <circle cx="42" cy="30" r="2" fill="#FFC857" />
+  <circle cx="30" cy="30" r="3" fill="#FF5E5B" />
+  
+  <!-- Sparkling effects -->
+  <path d="M12 12L15 15" stroke="#FFC857" stroke-width="1.5" stroke-linecap="round" />
+  <path d="M48 12L45 15" stroke="#FFC857" stroke-width="1.5" stroke-linecap="round" />
+  <path d="M12 48L15 45" stroke="#FFC857" stroke-width="1.5" stroke-linecap="round" />
+  <path d="M48 48L45 45" stroke="#FFC857" stroke-width="1.5" stroke-linecap="round" />
+  
+  <!-- Pulsing dots -->
+  <circle cx="10" cy="30" r="1.5" fill="#6A8CFF" />
+  <circle cx="50" cy="30" r="1.5" fill="#6A8CFF" />
+  <circle cx="30" cy="10" r="1.5" fill="#6A8CFF" />
+  <circle cx="30" cy="50" r="1.5" fill="#6A8CFF" />
+  
+  <!-- AI text -->
+  <path d="M26 52H28L32 58H30L26 52Z" fill="#FFFFFF" />
+  <path d="M30 58H32L28 52H26L30 58Z" fill="#FFFFFF" />
+  <path d="M34 52H36V58H34V52Z" fill="#FFFFFF" />
+</svg>

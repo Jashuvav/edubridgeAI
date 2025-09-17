@@ -1,0 +1,241 @@
+/* Code editor styles */
+.code-editor {
+  font-family: "Monaco", "Menlo", "Ubuntu Mono", "Consolas", "source-code-pro", monospace;
+  background-color: #1e1e2e;
+  color: #f8f8f2;
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.code-editor-header {
+  background-color: #282a36;
+  padding: 0.5rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #44475a;
+}
+
+.code-editor-content {
+  padding: 1rem;
+  min-height: 300px;
+  max-height: 600px;
+  overflow-y: auto;
+}
+
+.code-editor-footer {
+  background-color: #282a36;
+  padding: 0.5rem 1rem;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  border-top: 1px solid #44475a;
+}
+
+/* Syntax highlighting */
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+  color: #6272a4;
+}
+
+.token.punctuation {
+  color: #f8f8f2;
+}
+
+.token.property,
+.token.tag,
+.token.constant,
+.token.symbol,
+.token.deleted {
+  color: #ff79c6;
+}
+
+.token.boolean,
+.token.number {
+  color: #bd93f9;
+}
+
+.token.selector,
+.token.attr-name,
+.token.string,
+.token.char,
+.token.builtin,
+.token.inserted {
+  color: #50fa7b;
+}
+
+.token.operator,
+.token.entity,
+.token.url,
+.language-css .token.string,
+.style .token.string {
+  color: #f1fa8c;
+}
+
+.token.atrule,
+.token.attr-value,
+.token.keyword {
+  color: #ff79c6;
+}
+
+.token.function,
+.token.class-name {
+  color: #8be9fd;
+}
+
+.token.regex,
+.token.important,
+.token.variable {
+  color: #f1fa8c;
+}
+
+.token.important,
+.token.bold {
+  font-weight: bold;
+}
+
+.token.italic {
+  font-style: italic;
+}
+
+/* Game canvas styles */
+.game-canvas {
+  background-color: #282a36;
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.game-canvas-header {
+  background-color: #1e1e2e;
+  padding: 0.5rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #44475a;
+}
+
+.game-canvas-content {
+  position: relative;
+  min-height: 400px;
+  overflow: hidden;
+}
+
+.game-canvas-footer {
+  background-color: #1e1e2e;
+  padding: 0.5rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #44475a;
+}
+
+/* Character styles */
+.game-character {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  transition: all 0.3s ease;
+}
+
+/* Game objects */
+.game-object {
+  position: absolute;
+  transition: all 0.3s ease;
+}
+
+/* Output console */
+.output-console {
+  font-family: "Monaco", "Menlo", "Ubuntu Mono", "Consolas", "source-code-pro", monospace;
+  background-color: #1e1e2e;
+  color: #f8f8f2;
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.output-console-header {
+  background-color: #282a36;
+  padding: 0.5rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #44475a;
+}
+
+.output-console-content {
+  padding: 1rem;
+  min-height: 100px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.output-console-line {
+  margin-bottom: 0.25rem;
+  line-height: 1.5;
+}
+
+.output-console-error {
+  color: #ff5555;
+}
+
+.output-console-success {
+  color: #50fa7b;
+}
+
+.output-console-info {
+  color: #8be9fd;
+}
+
+.output-console-warning {
+  color: #f1fa8c;
+}
+
+/* Animation effects */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideIn {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.slide-in {
+  animation: slideIn 0.3s ease-in-out;
+}
+
+/* Code execution progress */
+.execution-step {
+  position: relative;
+  padding-left: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.execution-step::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.5rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background-color: #44475a;
+}
+
+.execution-step.active::before {
+  background-color: #50fa7b;
+}
+
+.execution-step.error::before {
+  background-color: #ff5555;
+}
+
+.execution-step.completed::before {
+  background-color: #8be9fd;
+}

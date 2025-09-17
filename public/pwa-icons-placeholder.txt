@@ -1,0 +1,11 @@
+<!-- PWA Icons will be generated automatically by the build process -->
+<!-- For now, we'll create placeholder icon files -->
+
+<!-- This is a placeholder file to indicate where PWA icons should be placed -->
+<!-- You'll need to create actual icon files: -->
+<!-- - pwa-192x192.png (192x192 pixels) -->
+<!-- - pwa-512x512.png (512x512 pixels) -->
+<!-- - apple-touch-icon.png (180x180 pixels) -->
+<!-- - mask-icon.svg (vector format) -->
+
+<!-- These should be placed in the public/ directory -->

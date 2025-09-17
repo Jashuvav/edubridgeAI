@@ -5,20 +5,25 @@ import { Badge } from "@/components/ui/badge";
 import { 
   Home, 
   Code, 
-  BarChart3, 
   Bot, 
   BookOpen, 
   Menu,
   X,
-  Zap
+  Zap,
+  Brain,
+  Briefcase,
+  MessageCircle
 } from "lucide-react";
 
 const navigationItems = [
   { name: "Home", href: "/", icon: Home },
-  { name: "Challenges", href: "/challenges", icon: Code },
-  { name: "Dashboard", href: "/dashboard", icon: BarChart3 },
-  { name: "AI Mentor", href: "/mentor", icon: Bot },
   { name: "Learning", href: "/learning", icon: BookOpen },
+  { name: "AI Mentor", href: "/ai-mentor", icon: Bot },
+  { name: "Chatbot Hub", href: "/chatbot-hub", icon: MessageCircle },
+  { name: "Logic Building", href: "/visualization", icon: Brain },
+  { name: "CheckiO Puzzles", href: "/checkio-puzzles", icon: Code },
+  { name: "Industrial Projects", href: "/industrial-projects", icon: Briefcase },
+  { name: "Skill Gap Analysis", href: "/skill-gap-analysis", icon: Brain },
 ];
 
 export const Navigation = () => {

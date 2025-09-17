@@ -1,0 +1,448 @@
+import { useState, useEffect, useRef } from "react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Textarea } from "@/components/ui/textarea";
+import { Badge } from "@/components/ui/badge";
+import { Navigation } from "@/components/Navigation";
+import { 
+  Bot, 
+  Send, 
+  User, 
+  BookOpen, 
+  Code, 
+  Lightbulb,
+  MessageCircle,
+  Zap,
+  Wifi,
+  WifiOff,
+  Brain,
+  Sparkles
+} from "lucide-react";
+
+interface Message {
+  id: number;
+  text: string;
+  sender: 'user' | 'ai';
+  timestamp: Date;
+  suggestions?: string[];
+  modelInfo?: {
+    processingTime?: number;
+    confidence?: number;
+    models?: string[];
+    modelTimes?: {
+      llama?: number;
+      blender?: number;
+      dialogpt?: number;
+      fusion?: number;
+      total?: number;
+    }
+  }
+}
+
+const quickQuestions = [
+  "What should I learn next?",
+  "Help me with coding patterns",
+  "Suggest some projects for my level",
+  "How to improve my readiness score?",
+  "Best free coding resources",
+  "Explain Python loops with examples",
+  "How do I build a programming portfolio?"
+];
+
+const AIMentor = () => {
+  const [messages, setMessages] = useState<Message[]>([
+    {
+      id: 1,
+      text: "Hi there! 👋 I'm your AI Learning Mentor powered by multiple specialized AI models. I can help you with programming concepts, learning strategies, career guidance, and more. What would you like to explore today?",
+      sender: 'ai',
+      timestamp: new Date(),
+      suggestions: ["Get learning recommendations", "Ask about coding concepts", "Discuss career paths"],
+      modelInfo: {
+        confidence: 0.98
+      }
+    }
+  ]);
+  const [inputText, setInputText] = useState("");
+  const [isTyping, setIsTyping] = useState(false);
+  const [backendConnected, setBackendConnected] = useState(false);
+  const [sessionId, setSessionId] = useState<string | null>(null);
+  const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  // Scroll to bottom whenever messages change
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [messages]);
+
+  // Test backend connection
+  useEffect(() => {
+    const testBackend = async () => {
+      try {
+        const response = await fetch('http://localhost:8000/health');
+        if (response.ok) {
+          const data = await response.json();
+          setBackendConnected(true);
+          console.log('Backend connected successfully!', data);
+        }
+      } catch (error) {
+        console.log('Backend not available, using fallback responses');
+        setBackendConnected(false);
+      }
+    };
+    
+    testBackend();
+  }, []);
+
+  const handleSendMessage = async (text: string) => {
+    if (!text.trim()) return;
+
+    // Add user message
+    const userMessage: Message = {
+      id: Date.now(),
+      text: text.trim(),
+      sender: 'user',
+      timestamp: new Date()
+    };
+
+    setMessages(prev => [...prev, userMessage]);
+    setInputText("");
+    setIsTyping(true);
+
+    try {
+      let aiResponseData;
+      
+      if (backendConnected) {
+        // Prepare message history for context
+        const history = messages
+          .filter(msg => msg.id !== 1) // Exclude welcome message
+          .map(msg => ({
+            role: msg.sender === 'user' ? 'user' : 'assistant',
+            content: msg.text
+          }));
+        
+        // Use backend API with multi-model fusion
+        const startTime = Date.now();
+        const response = await fetch('http://localhost:8000/chat', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            message: text.trim(),
+            session_id: sessionId,
+            history: history
+          })
+        });
+        
+        if (response.ok) {
+          const data = await response.json();
+          const processingTime = (Date.now() - startTime) / 1000;
+          
+          // Store the session ID for future requests
+          if (data.session_id && !sessionId) {
+            setSessionId(data.session_id);
+          }
+          
+          aiResponseData = {
+            text: data.response,
+            suggestions: data.suggestions || ["Ask follow-up question", "Request more details", "Try another topic"],
+            modelInfo: {
+              processingTime: processingTime,
+              confidence: 0.95,
+              models: data.model_metadata?.models_used || ["fusion"],
+              modelTimes: {
+                llama: data.model_metadata?.llama_time,
+                blender: data.model_metadata?.blender_time,
+                dialogpt: data.model_metadata?.dialogpt_time,
+                fusion: data.model_metadata?.fusion_time,
+                total: data.model_metadata?.total_time
+              }
+            }
+          };
+        } else {
+          throw new Error('Backend request failed');
+        }
+      } else {
+        // Fallback to local responses
+        aiResponseData = generateAIResponse(text.toLowerCase());
+      }
+      
+      const aiMessage: Message = {
+        id: Date.now() + 1,
+        text: aiResponseData.text,
+        sender: 'ai',
+        timestamp: new Date(),
+        suggestions: aiResponseData.suggestions,
+        modelInfo: aiResponseData.modelInfo
+      };
+      
+      setMessages(prev => [...prev, aiMessage]);
+    } catch (error) {
+      console.error('Error sending message:', error);
+      
+      // Fallback response on error
+      const fallbackResponse = generateAIResponse(text.toLowerCase());
+      const aiMessage: Message = {
+        id: Date.now() + 1,
+        text: fallbackResponse.text,
+        sender: 'ai',
+        timestamp: new Date(),
+        suggestions: fallbackResponse.suggestions
+      };
+      
+      setMessages(prev => [...prev, aiMessage]);
+    } finally {
+      setIsTyping(false);
+    }
+  };
+
+  const generateAIResponse = (input: string) => {
+    if (input.includes("what should i learn") || input.includes("learn next")) {
+      return {
+        text: "Based on your current progress, I recommend focusing on Functions and Data Structures! Here's a personalized learning path:\n\n📚 **Immediate Focus:**\n• JavaScript Functions (2-3 hours)\n• Array methods and manipulation\n\n🎯 **Practice Projects:**\n• Build a simple calculator\n• Create a todo list app\n\n📖 **Recommended Resources:**\n• freeCodeCamp JavaScript course\n• MDN Web Docs for reference\n\nThis will boost your readiness score from 67% to 80%! Would you like specific links to these resources?",
+        suggestions: ["Get resource links", "More project ideas", "Explain functions basics"]
+      };
+    }
+    
+    if (input.includes("pattern") || input.includes("coding pattern")) {
+      return {
+        text: "Great question! Coding patterns are fundamental problem-solving templates. Here are key patterns to master:\n\n🔄 **Loop Patterns:**\n• Nested loops for 2D patterns\n• Single loops with conditions\n\n🧩 **Common Patterns:**\n• Star patterns (triangles, pyramids)\n• Number sequences\n• Character patterns\n\n💡 **Pro Tips:**\n• Start with simple patterns\n• Understand the row-column relationship\n• Practice drawing before coding\n\nWant me to walk you through a specific pattern?",
+        suggestions: ["Show me star patterns", "Explain number patterns", "Practice recommendations"]
+      };
+    }
+    
+    if (input.includes("project") || input.includes("build")) {
+      return {
+        text: "Perfect! Projects are the best way to apply your learning. Based on your current level, here are some great project ideas:\n\n🚀 **Beginner Projects:**\n• Pattern Generator Tool\n• Simple Calculator\n• Number Guessing Game\n\n🎯 **Intermediate Projects:**\n• Todo List with local storage\n• Weather App using APIs\n• Quiz Application\n\n🏆 **Advanced Projects:**\n• Personal Portfolio Website\n• Mini E-commerce Site\n• Task Management Dashboard\n\nWhich type of project interests you most?",
+        suggestions: ["Start with calculator", "Show me todo list guide", "Help with portfolio"]
+      };
+    }
+    
+    if (input.includes("readiness score") || input.includes("improve")) {
+      return {
+        text: "Your readiness score is currently 67% - you're doing great! Here's how to boost it:\n\n📈 **Quick Wins (+10-15%):**\n• Complete remaining loop challenges\n• Practice function problems daily\n\n🎯 **Medium Impact (+15-20%):**\n• Build 2-3 small projects\n• Learn array methods thoroughly\n\n🚀 **High Impact (+20%+):**\n• Master data structures (arrays, objects)\n• Complete a full project portfolio\n\n⏱️ **Timeline:** With consistent daily practice (1-2 hours), you can reach 85% in 2-3 weeks!",
+        suggestions: ["Show practice schedule", "Explain data structures", "Project timeline help"]
+      };
+    }
+    
+    if (input.includes("resource") || input.includes("free")) {
+      return {
+        text: "Here are my top free coding resources tailored for your level:\n\n🎓 **Interactive Learning:**\n• freeCodeCamp - Comprehensive JS course\n• Codecademy Free Track\n• Khan Academy Programming\n\n📺 **Video Tutorials:**\n• Traversy Media (YouTube)\n• Programming with Mosh\n• The Net Ninja\n\n💻 **Practice Platforms:**\n• HackerRank for algorithms\n• Codewars for challenges\n• LeetCode for interview prep\n\n📚 **Documentation:**\n• MDN Web Docs\n• W3Schools\n• JavaScript.info\n\nWant specific links for any of these?",
+        suggestions: ["Get specific links", "Practice platform guide", "Learning schedule help"]
+      };
+    }
+    
+    // Default response
+    return {
+      text: "That's an interesting question! I'm here to help with:\n\n🎯 **Learning Guidance:**\n• Personalized course recommendations\n• Skill assessment and improvement tips\n\n💻 **Coding Help:**\n• Concept explanations\n• Pattern and algorithm guidance\n• Debugging tips\n\n🚀 **Career Advice:**\n• Project ideas for your portfolio\n• Industry readiness preparation\n\nCould you be more specific about what you'd like help with?",
+      suggestions: ["Get learning path", "Ask coding question", "Career guidance"]
+    };
+  };
+
+  return (
+    <div className="min-h-screen bg-background">
+      <Navigation />
+      
+      <main className="container mx-auto px-4 py-8 max-w-4xl">
+        <div className="mb-8">
+          <div className="flex items-center gap-3 mb-4">
+            <div className="relative">
+              <Bot className="h-8 w-8 text-secondary" />
+              <Sparkles className="h-4 w-4 text-warning absolute -top-1 -right-1" />
+            </div>
+            <div>
+              <h1 className="text-3xl font-bold bg-gradient-primary bg-clip-text text-transparent">
+                AI Learning Mentor
+              </h1>
+              <div className="flex items-center text-xs text-muted-foreground gap-2 mt-1">
+                <Brain className="h-3 w-3" />
+                <span>Powered by multi-model fusion technology</span>
+              </div>
+            </div>
+          </div>
+          <p className="text-muted-foreground">Get personalized guidance, course recommendations, and answers to your coding questions</p>
+        </div>
+
+        <div className="grid lg:grid-cols-4 gap-6">
+          {/* Quick Questions Sidebar */}
+          <Card className="lg:col-span-1 shadow-card">
+            <CardHeader>
+              <CardTitle className="text-lg flex items-center gap-2">
+                <Lightbulb className="h-4 w-4 text-warning" />
+                Quick Questions
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-2">
+              {quickQuestions.map((question, index) => (
+                <Button
+                  key={index}
+                  variant="ghost"
+                  size="sm"
+                  className="w-full justify-start text-left h-auto p-3 text-xs"
+                  onClick={() => handleSendMessage(question)}
+                >
+                  <MessageCircle className="h-3 w-3 mr-2 flex-shrink-0" />
+                  {question}
+                </Button>
+              ))}
+            </CardContent>
+          </Card>
+
+          {/* Chat Interface */}
+          <Card className="lg:col-span-3 shadow-card">
+            <CardHeader>
+              <div className="flex items-center justify-between">
+                <CardTitle className="flex items-center gap-2">
+                  <Zap className="h-5 w-5 text-accent" />
+                  Chat with AI Mentor
+                </CardTitle>
+                <div className="flex items-center gap-2 text-xs">
+                  <div className={`w-2 h-2 rounded-full ${backendConnected ? 'bg-green-500' : 'bg-orange-500'}`}></div>
+                  <span className="text-muted-foreground">
+                    {backendConnected ? 'Multi-Model Fusion Active' : 'Using Fallback Responses'}
+                  </span>
+                </div>
+              </div>
+            </CardHeader>
+            <CardContent>
+              {/* Messages */}
+              <div className="h-96 overflow-y-auto mb-4 space-y-4 p-4 border rounded-lg bg-muted/20">
+                {messages.map((message) => (
+                  <div key={message.id} className={`flex gap-3 ${message.sender === 'user' ? 'justify-end' : 'justify-start'}`}>
+                    <div className={`max-w-[80%] ${message.sender === 'user' ? 'order-2' : 'order-1'}`}>
+                      <div className={`flex items-center gap-2 mb-1 ${message.sender === 'user' ? 'justify-end' : 'justify-start'}`}>
+                        {message.sender === 'ai' ? (
+                          <>
+                            <div className="relative">
+                              <Bot className="h-4 w-4 text-secondary" />
+                              {message.modelInfo?.confidence && message.modelInfo.confidence > 0.9 && (
+                                <Sparkles className="h-2 w-2 text-warning absolute -top-1 -right-1" />
+                              )}
+                            </div>
+                            <span className="text-xs text-muted-foreground">AI Mentor</span>
+                            {message.modelInfo?.confidence && (
+                              <Badge variant="outline" className="text-[10px] px-1 h-4">
+                                {(message.modelInfo.confidence * 100).toFixed(0)}% confidence
+                              </Badge>
+                            )}
+                            {message.modelInfo?.models && message.modelInfo.models.length > 0 && (
+                              <Badge variant="secondary" className="text-[10px] px-1 h-4">
+                                {message.modelInfo.models.join(', ')}
+                              </Badge>
+                            )}
+                          </>
+                        ) : (
+                          <>
+                            <User className="h-4 w-4 text-primary" />
+                            <span className="text-xs text-muted-foreground">You</span>
+                          </>
+                        )}
+                      </div>
+                      
+                      <div className={`p-3 rounded-lg whitespace-pre-line text-sm ${
+                        message.sender === 'user' 
+                          ? 'bg-primary text-primary-foreground ml-auto' 
+                          : 'bg-card border shadow-sm'
+                      }`}>
+                        {message.text}
+                      </div>
+                      
+                      {message.modelInfo?.processingTime && (
+                        <div className="text-[10px] text-muted-foreground mt-1 ml-1">
+                          Processed in {message.modelInfo.processingTime.toFixed(2)}s
+                        </div>
+                      )}
+                      
+                      {message.modelInfo?.modelTimes && (
+                        <div className="text-[10px] text-muted-foreground mt-1 ml-1 flex gap-2">
+                          {message.modelInfo.modelTimes.llama && (
+                            <span>llama: {message.modelInfo.modelTimes.llama.toFixed(2)}s</span>
+                          )}
+                          {message.modelInfo.modelTimes.blender && (
+                            <span>blender: {message.modelInfo.modelTimes.blender.toFixed(2)}s</span>
+                          )}
+                          {message.modelInfo.modelTimes.dialogpt && (
+                            <span>dialogpt: {message.modelInfo.modelTimes.dialogpt.toFixed(2)}s</span>
+                          )}
+                          {message.modelInfo.modelTimes.fusion && (
+                            <span>fusion: {message.modelInfo.modelTimes.fusion.toFixed(2)}s</span>
+                          )}
+                        </div>
+                      )}
+                      
+                      {message.suggestions && (
+                        <div className="mt-2 flex flex-wrap gap-1">
+                          {message.suggestions.map((suggestion, index) => (
+                            <Button
+                              key={index}
+                              variant="outline"
+                              size="sm"
+                              className="text-xs h-6"
+                              onClick={() => handleSendMessage(suggestion)}
+                            >
+                              {suggestion}
+                            </Button>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                ))}
+                
+                {isTyping && (
+                  <div className="flex gap-3 justify-start">
+                    <div className="flex items-center gap-2">
+                      <div className="relative">
+                        <Bot className="h-4 w-4 text-secondary" />
+                        <Brain className="h-2 w-2 text-accent absolute -top-1 -right-1 animate-pulse" />
+                      </div>
+                      <div className="bg-card border shadow-sm p-3 rounded-lg">
+                        <div className="flex gap-1">
+                          <div className="w-2 h-2 bg-muted-foreground/50 rounded-full animate-bounce"></div>
+                          <div className="w-2 h-2 bg-muted-foreground/50 rounded-full animate-bounce" style={{animationDelay: '0.1s'}}></div>
+                          <div className="w-2 h-2 bg-muted-foreground/50 rounded-full animate-bounce" style={{animationDelay: '0.2s'}}></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+                
+                <div ref={messagesEndRef} />
+              </div>
+              
+              {/* Input Area */}
+              <div className="flex gap-2">
+                <Textarea
+                  value={inputText}
+                  onChange={(e) => setInputText(e.target.value)}
+                  placeholder="Ask about programming concepts, learning paths, project ideas..."
+                  className="min-h-[60px] flex-1"
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' && !e.shiftKey) {
+                      e.preventDefault();
+                      handleSendMessage(inputText);
+                    }
+                  }}
+                />
+                <Button 
+                  size="icon"
+                  className="h-[60px] w-[60px]"
+                  onClick={() => handleSendMessage(inputText)}
+                  disabled={!inputText.trim() || isTyping}
+                >
+                  <Send className={`h-5 w-5 ${isTyping ? 'animate-pulse' : ''}`} />
+                </Button>
+              </div>
+              
+              <div className="mt-2 text-xs text-muted-foreground flex items-center gap-1">
+                <BookOpen className="h-3 w-3" /> 
+                <span>Tip: Try asking about specific topics like "loops" or "functions"</span>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      </main>
+    </div>
+  );
+};
+
+export default AIMentor;
