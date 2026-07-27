@@ -67,12 +67,12 @@ const Index = () => {
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-gradient-to-br from-primary to-primary-foreground py-20">
         <div className="container mx-auto px-4 text-center relative z-10">
-          <Badge variant="secondary" className="mb-6 bg-white/20 text-white border-white/30">
+          <Badge variant="secondary" className="mb-6 bg-white/20 text-white border-white/30 animate-fade-in-up">
             <Zap className="h-4 w-4 mr-1" />
             AI-Powered Learning Platform
           </Badge>
           
-          <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight">
+          <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight animate-fade-in-up">
             Building Logic,
             <br />
             <span className="bg-gradient-to-r from-yellow-300 to-orange-300 bg-clip-text text-transparent">
@@ -80,14 +80,14 @@ const Index = () => {
             </span>
           </h1>
           
-          <p className="text-xl text-white/90 mb-8 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-xl text-white/90 mb-8 max-w-2xl mx-auto leading-relaxed animate-fade-in-up">
             Master programming fundamentals through interactive challenges and get AI-powered 
             personalized recommendations to accelerate your journey to industry readiness.
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
             <Link to="/challenges">
-              <Button size="lg" className="bg-white text-primary hover:bg-white/90 transition-all duration-300 shadow-lg hover:shadow-xl">
+              <Button size="lg" className="bg-white text-primary hover:bg-white/90 transition-all duration-300 ease-smooth shadow-lg hover:shadow-xl hover:-translate-y-1">
                 Start Learning
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
@@ -97,7 +97,7 @@ const Index = () => {
           {/* Stats Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-12">
             {stats.map((stat, index) => (
-              <Card key={index} className="bg-white/10 border-white/5 backdrop-blur-sm">
+              <Card key={index} className="bg-white/10 border-white/5 backdrop-blur-sm transition-all duration-300 ease-smooth hover:-translate-y-1 hover:shadow-xl animate-fade-in-up">
                 <CardContent className="p-6 flex items-center gap-4">
                   <div className="bg-white/20 p-3 rounded-lg">
                     <stat.icon className="h-6 w-6 text-white" />
@@ -114,8 +114,8 @@ const Index = () => {
         
         {/* Background decoration */}
         <div className="absolute inset-0 bg-black/20"></div>
-        <div className="absolute top-10 right-10 w-72 h-72 bg-white/10 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-10 left-10 w-96 h-96 bg-white/5 rounded-full blur-3xl"></div>
+        <div className="absolute top-10 right-10 w-72 h-72 bg-white/10 rounded-full blur-3xl animate-float"></div>
+        <div className="absolute bottom-10 left-10 w-96 h-96 bg-white/5 rounded-full blur-3xl animate-pulse-soft"></div>
       </section>
 
       {/* Features Section */}
@@ -131,7 +131,7 @@ const Index = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {features.map((feature, index) => (
               <Link key={index} to={feature.link}>
-                <Card className="h-full border-2 hover:border-primary/50 hover:shadow-lg transition-all duration-300">
+                <Card className="h-full border-2 hover:border-primary/50 hover:shadow-lg transition-all duration-300 ease-smooth hover:-translate-y-2 animate-shimmer-overlay">
                   <CardHeader>
                     <div className={`${feature.color} mb-3`}>
                       <feature.icon className="h-8 w-8" />

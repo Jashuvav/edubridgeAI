@@ -14,7 +14,6 @@ import {
   Eye, 
   Lightbulb,
   List,
-  AlertCircle,
   BookOpen
 } from "lucide-react";
 import { Navigation } from "@/components/Navigation";
@@ -154,12 +153,11 @@ print(fibonacci(10))  # Should return 55`,
   }
 ];
 
-const CheckiOPuzzles: React.FC<CheckiOPuzzlesProps> = ({ apiKey, onRequestApiKey }) => {
+const CheckiOPuzzles: React.FC<CheckiOPuzzlesProps> = () => {
   const [selectedPuzzle, setSelectedPuzzle] = useState(puzzles[0]);
   const [userCode, setUserCode] = useState(selectedPuzzle.initialCode);
   const [output, setOutput] = useState("");
   const [isRunning, setIsRunning] = useState(false);
-  const [hasApiKey, setHasApiKey] = useState(!!apiKey);
   const [showSolutions, setShowSolutions] = useState(false);
   const [activeTab, setActiveTab] = useState("description");
   const [testResults, setTestResults] = useState<{ input: string; expected: string; actual: string; passed: boolean; }[]>([]);
@@ -173,11 +171,6 @@ const CheckiOPuzzles: React.FC<CheckiOPuzzlesProps> = ({ apiKey, onRequestApiKey
   }, [selectedPuzzle]);
 
   const handleRunCode = () => {
-    if (!hasApiKey) {
-      onRequestApiKey?.();
-      return;
-    }
-    
     setIsRunning(true);
     setOutput("Running your code...");
     
@@ -221,30 +214,6 @@ const CheckiOPuzzles: React.FC<CheckiOPuzzlesProps> = ({ apiKey, onRequestApiKey
             Improve your logical thinking by solving coding puzzles and comparing your solutions with others.
           </p>
         </div>
-        
-        {!hasApiKey && (
-          <Card className="mb-6 border-yellow-300 bg-yellow-50 dark:bg-yellow-950/20">
-            <CardContent className="py-4">
-              <div className="flex items-start gap-3">
-                <AlertCircle className="h-5 w-5 text-yellow-500 mt-0.5" />
-                <div>
-                  <h3 className="font-semibold">API Key Required</h3>
-                  <p className="text-sm text-muted-foreground">
-                    To run your code and test your solutions, you'll need to provide an API key.
-                  </p>
-                  <Button 
-                    variant="outline" 
-                    size="sm" 
-                    className="mt-2 border-yellow-300 text-yellow-700 hover:bg-yellow-100"
-                    onClick={onRequestApiKey}
-                  >
-                    Enter API Key
-                  </Button>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        )}
         
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Puzzle list sidebar */}
